@@ -63,12 +63,12 @@ import { AuthService } from './core/services/auth.service';
     </mat-sidenav-container>
   `,
   styles: [`
-    .toolbar { position: fixed; top: 0; z-index: 1000; }
+    .toolbar { position: fixed; top: 0; z-index: 1000; width: 100%; }
     .brand { margin-left: 8px; font-weight: 600; }
     .spacer { flex: 1; }
-    .sidenav-container { margin-top: 64px; height: calc(100vh - 64px); }
+    .sidenav-container { margin-top: 64px; min-height: calc(100vh - 64px); }
     .sidenav { width: 220px; }
-    .content { padding: 24px; }
+    .content { padding: 24px; overflow-y: auto; max-width: 900px; }
     .active { background: rgba(0,0,0,0.04); }
   `]
 })
