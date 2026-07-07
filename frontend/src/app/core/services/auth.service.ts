@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
@@ -14,7 +15,7 @@ export class AuthService {
   private readonly API = environment.apiUrl;
   private loggedIn$ = new BehaviorSubject<boolean>(this.hasToken());
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   get isLoggedIn$(): Observable<boolean> {
     return this.loggedIn$.asObservable();
@@ -44,6 +45,7 @@ export class AuthService {
   logout(): void {
     this.http.post(`${this.API}/api/auth/logout`, {}).subscribe();
     this.clearTokens();
+    this.router.navigate(['/login']);
   }
 
   private storeTokens(res: AuthResponse): void {

@@ -83,7 +83,9 @@ import { ApiService } from '../../core/services/api.service';
         </div>
       </mat-card-content>
       <mat-card-actions>
-        <button mat-raised-button color="primary" (click)="saveProfile()" [disabled]="!isValid()">Salva</button>
+        <button mat-raised-button color="primary" (click)="saveProfile()" [disabled]="!isValid() || !isDirty || saving">
+          {{ saving ? 'Salvataggio...' : 'Salva' }}
+        </button>
       </mat-card-actions>
     </mat-card>
   `,
@@ -94,17 +96,34 @@ import { ApiService } from '../../core/services/api.service';
 })
 export class ProfileComponent implements OnInit {
   profile: any = {};
+  originalProfile: string = '';
+  saving = false;
 
   constructor(private api: ApiService, private snackBar: MatSnackBar) {}
 
   ngOnInit(): void {
-    this.api.get<any>('/api/profile').subscribe(p => this.profile = p || {});
+    this.api.get<any>('/api/profile').subscribe(p => {
+      this.profile = p || {};
+      this.originalProfile = JSON.stringify(this.profile);
+    });
+  }
+
+  get isDirty(): boolean {
+    return JSON.stringify(this.profile) !== this.originalProfile;
   }
 
   saveProfile(): void {
+    this.saving = true;
     this.api.put<any>('/api/profile', this.profile).subscribe({
-      next: () => this.snackBar.open('Profilo salvato!', 'OK', { duration: 3000 }),
-      error: () => this.snackBar.open('Errore nel salvataggio', 'OK', { duration: 3000 })
+      next: () => {
+        this.originalProfile = JSON.stringify(this.profile);
+        this.saving = false;
+        this.snackBar.open('Profilo salvato!', 'OK', { duration: 3000 });
+      },
+      error: () => {
+        this.saving = false;
+        this.snackBar.open('Errore nel salvataggio', 'OK', { duration: 3000 });
+      }
     });
   }
 
