@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
+import { GoogleAuthService } from '../../core/services/google-auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],
+  imports: [CommonModule, MatCardModule],
   template: `
     <div class="login-container">
       <mat-card class="login-card">
@@ -17,13 +16,8 @@ import { MatIconModule } from '@angular/material/icon';
         </mat-card-header>
         <mat-card-content>
           <p>Accedi per iniziare a tracciare la tua alimentazione.</p>
+          <div #googleBtn class="google-btn"></div>
         </mat-card-content>
-        <mat-card-actions align="end">
-          <button mat-raised-button color="primary" (click)="loginWithGoogle()">
-            <mat-icon>login</mat-icon>
-            Accedi con Google
-          </button>
-        </mat-card-actions>
       </mat-card>
     </div>
   `,
@@ -33,11 +27,18 @@ import { MatIconModule } from '@angular/material/icon';
       height: calc(100vh - 128px);
     }
     .login-card { max-width: 400px; width: 100%; padding: 24px; }
+    .google-btn { margin-top: 24px; display: flex; justify-content: center; }
   `]
 })
-export class LoginComponent {
-  loginWithGoogle(): void {
-    // TODO: Implementare OAuth flow con Google
-    console.log('Google login triggered');
+export class LoginComponent implements AfterViewInit {
+  @ViewChild('googleBtn') googleBtn!: ElementRef;
+
+  constructor(private googleAuth: GoogleAuthService) {}
+
+  ngAfterViewInit(): void {
+    // Piccolo delay per assicurarsi che lo script GIS sia caricato
+    setTimeout(() => {
+      this.googleAuth.renderButton(this.googleBtn.nativeElement);
+    }, 100);
   }
 }
