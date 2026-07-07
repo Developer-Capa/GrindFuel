@@ -83,7 +83,7 @@ import { ApiService } from '../../core/services/api.service';
         </div>
       </mat-card-content>
       <mat-card-actions>
-        <button mat-raised-button color="primary" (click)="saveProfile()">Salva</button>
+        <button mat-raised-button color="primary" (click)="saveProfile()" [disabled]="!isValid()">Salva</button>
       </mat-card-actions>
     </mat-card>
   `,
@@ -106,5 +106,14 @@ export class ProfileComponent implements OnInit {
       next: () => this.snackBar.open('Profilo salvato!', 'OK', { duration: 3000 }),
       error: () => this.snackBar.open('Errore nel salvataggio', 'OK', { duration: 3000 })
     });
+  }
+
+  isValid(): boolean {
+    const p = this.profile;
+    if (p.age != null && (p.age < 1 || p.age > 120)) return false;
+    if (p.heightCm != null && (p.heightCm < 50 || p.heightCm > 300)) return false;
+    if (p.weightKg != null && (p.weightKg < 20 || p.weightKg > 500)) return false;
+    if (p.targetKcal != null && p.targetKcal < 500) return false;
+    return true;
   }
 }
