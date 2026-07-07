@@ -13,6 +13,8 @@
     "lint": "ng lint",
     "electron": "NODE_ENV=development electron electron/main.js",
     "electron:build": "ng build && electron-builder",
+    "electron:dist": "ng build --configuration production && electron-builder --publish never",
+    "electron:release": "ng build --configuration production && electron-builder --publish always",
     "cap:sync": "ng build && npx cap sync",
     "cap:android": "npx cap open android",
     "cap:ios": "npx cap open ios"

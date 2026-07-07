@@ -1,0 +1,35 @@
+appId: dev.capa.grindfuel
+productName: GrindFuel
+directories:
+  output: release
+
+files:
+  - dist/grindfuel/browser/**/*
+  - electron/**/*.js
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.ico
+
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  icon: assets/icon.icns
+  category: public.app-category.healthcare-fitness
+
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  icon: assets/icon.png
+  category: Utility
+
+publish:
+  provider: github
+  owner: Developer-Capa
+  repo: GrindFuel
+  private: true
