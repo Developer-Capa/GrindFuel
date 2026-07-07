@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: grindfuel
+  datasource:
+    url: jdbc:postgresql://localhost:5433/grindfuel
+    username: grindfuel
+    password: grindfuel_dev
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

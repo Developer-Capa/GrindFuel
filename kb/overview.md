@@ -4,14 +4,14 @@
 
 | Area | File | Ultima modifica |
 |------|------|-----------------|
-| architecture | 0 | — |
+| architecture | 2 | 2026-07-07 |
 | domain | 0 | — |
 | integrations | 0 | — |
 | operativo | 0 | — |
 
-**Totale file wiki**: 0
-**Link nel grafo**: 0
-**Gap noti**: tutto (progetto in fase 0)
+**Totale file wiki**: 2
+**Link nel grafo**: 2 (bidirezionali)
+**Gap noti**: domain, integrations, operativo
 
 ## Prossimi ingest prioritari
 

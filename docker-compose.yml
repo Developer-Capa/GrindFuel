@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: grindfuel-db
+    environment:
+      POSTGRES_DB: grindfuel
+      POSTGRES_USER: grindfuel
+      POSTGRES_PASSWORD: grindfuel_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - grindfuel-pgdata:/var/lib/postgresql/data
+    networks:
+      - grindfuel-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grindfuel"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  grindfuel-pgdata:
+    name: grindfuel-pgdata
+
+networks:
+  grindfuel-net:
+    name: grindfuel-net
