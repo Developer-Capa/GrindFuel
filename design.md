@@ -1,4 +1,4 @@
-# Design — GrindFuel
+# Design — GrindFuel 🔥
 
 ## Architettura generale
 
@@ -295,7 +295,7 @@ Opzioni ordinate per semplicità/costo:
 ## Repository structure (monorepo)
 
 ```
-grindfuel/
+GrindFuel/
 ├── README.md
 ├── .gitignore
 ├── .kiro/                    # Agenti AI per lo sviluppo
