@@ -37,3 +37,15 @@ grindfuel:
       refresh-token-ttl: 2592000
   google:
     client-id: ${GOOGLE_CLIENT_ID:dummy-client-id}
+  food:
+    openfoodfacts:
+      base-url: https://world.openfoodfacts.org/api/v2
+      user-agent: "GrindFuel/0.1.0 (dev.capa.grindfuel)"
+      timeout-ms: 5000
+    usda:
+      base-url: https://api.nal.usda.gov/fdc/v1
+      api-key: ${USDA_API_KEY:DEMO_KEY}
+      timeout-ms: 5000
+    search:
+      max-results: 20
+      cache-results: true

@@ -3,14 +3,14 @@ package dev.capa.grindfuel.web.controller;
 import dev.capa.grindfuel.core.dto.CreateFoodRequest;
 import dev.capa.grindfuel.core.dto.FoodDto;
 import dev.capa.grindfuel.service.FoodService;
+import dev.capa.grindfuel.service.fooddb.FoodSearchService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -18,14 +18,23 @@ import java.util.UUID;
 public class FoodController {
 
     private final FoodService foodService;
+    private final FoodSearchService foodSearchService;
 
-    public FoodController(FoodService foodService) {
+    public FoodController(FoodService foodService, FoodSearchService foodSearchService) {
         this.foodService = foodService;
+        this.foodSearchService = foodSearchService;
     }
 
     @GetMapping("/search")
-    public ResponseEntity<Page<FoodDto>> searchFoods(@RequestParam String q, Pageable pageable) {
-        return ResponseEntity.ok(foodService.searchFoods(q, pageable));
+    public ResponseEntity<List<FoodDto>> searchFoods(@RequestParam String q) {
+        return ResponseEntity.ok(foodSearchService.search(q));
+    }
+
+    @GetMapping("/barcode/{ean}")
+    public ResponseEntity<FoodDto> lookupBarcode(@PathVariable String ean) {
+        return foodSearchService.lookupBarcode(ean)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}")
