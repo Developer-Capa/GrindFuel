@@ -49,3 +49,10 @@ grindfuel:
     search:
       max-results: 20
       cache-results: true
+  ai:
+    gemini:
+      api-key: ${GEMINI_API_KEY:dummy-key}
+      model: gemini-2.0-flash
+      base-url: https://generativelanguage.googleapis.com/v1beta
+      timeout-ms: 10000
+      max-retries: 2
