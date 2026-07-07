@@ -12,6 +12,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatSelectModule } from '@angular/material/select';
 import { ApiService } from '../../core/services/api.service';
 
 interface ParsedItem {
@@ -52,7 +53,7 @@ interface MealLog {
   imports: [
     CommonModule, FormsModule, MatCardModule, MatInputModule, MatButtonModule,
     MatIconModule, MatProgressSpinnerModule, MatListModule, MatSnackBarModule,
-    MatDatepickerModule, MatNativeDateModule, MatChipsModule, MatDividerModule
+    MatDatepickerModule, MatNativeDateModule, MatChipsModule, MatDividerModule, MatSelectModule
   ],
   template: `
     <h2>Diario Alimentare</h2>
@@ -124,6 +125,15 @@ interface MealLog {
             </div>
           </div>
           <div class="actions">
+            <mat-form-field appearance="outline" class="meal-type-field">
+              <mat-label>Tipo pasto</mat-label>
+              <mat-select [(ngModel)]="selectedMealType">
+                <mat-option value="breakfast">🌅 Colazione</mat-option>
+                <mat-option value="lunch">☀️ Pranzo</mat-option>
+                <mat-option value="dinner">🌙 Cena</mat-option>
+                <mat-option value="snack">🍎 Snack</mat-option>
+              </mat-select>
+            </mat-form-field>
             <button mat-raised-button color="primary" (click)="confirmMeal()" [disabled]="saving">
               <mat-icon>check</mat-icon> Conferma e salva
             </button>
@@ -164,6 +174,7 @@ interface MealLog {
     </p>
   `,
   styles: [`
+    :host { display: block; max-width: 800px; }
     .date-selector { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
     .date-label { font-size: 1.1em; font-weight: 500; text-transform: capitalize; }
     .summary-card { margin-bottom: 16px; background: #e8f5e9; }
@@ -171,7 +182,7 @@ interface MealLog {
     .summary-item { display: flex; flex-direction: column; }
     .summary-value { font-size: 1.4em; font-weight: 600; }
     .summary-label { font-size: 0.8em; color: #666; }
-    .chat-card { max-width: 700px; margin-bottom: 24px; }
+    .chat-card { margin-bottom: 24px; }
     .full-width { width: 100%; }
     .results { margin-top: 16px; }
     .parsed-item { padding: 12px 0; border-bottom: 1px solid #eee; }
@@ -180,12 +191,16 @@ interface MealLog {
     .grams-field { width: 100px; }
     .macros { font-size: 0.9em; color: #555; }
     .estimated { color: orange; font-style: italic; font-size: 0.85em; margin-left: 8px; }
-    .actions { margin-top: 16px; display: flex; gap: 12px; }
-    .meals-section { margin-top: 16px; }
+    .actions { margin-top: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .meal-type-field { width: 160px; }
+    .meal-type-selector { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .meals-section { margin-top: 24px; }
+    .meal-type-group { margin-bottom: 16px; }
+    .meal-type-label { font-weight: 500; margin-bottom: 8px; font-size: 1.05em; }
     .meal-card { margin-bottom: 8px; }
-    .meal-content { display: flex; justify-content: space-between; align-items: center; }
-    .meal-info { display: flex; flex-direction: column; }
-    .meal-macros { font-size: 0.85em; color: #666; }
+    .meal-content { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+    .meal-info { display: flex; flex-direction: column; flex: 1; }
+    .meal-macros { font-size: 0.85em; color: #666; margin-top: 2px; }
     .empty { color: #999; font-style: italic; margin-top: 24px; }
   `]
 })
@@ -196,6 +211,7 @@ export class DiaryComponent implements OnInit {
   parsedItems: ParsedItem[] = [];
   meals: MealLog[] = [];
   selectedDate = new Date();
+  selectedMealType = 'lunch';
   mealTypes = ['breakfast', 'lunch', 'dinner', 'snack'];
 
   get totalKcal(): number { return this.meals.reduce((s, m) => s + m.kcal, 0); }
@@ -286,7 +302,7 @@ export class DiaryComponent implements OnInit {
     for (const item of itemsToSave) {
       this.api.post('/api/meals', {
         date: dateStr,
-        mealType: 'snack',
+        mealType: this.selectedMealType,
         foodId: item.foodId,
         grams: item.grams
       }).subscribe({
