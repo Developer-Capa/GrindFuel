@@ -1,0 +1,26 @@
+{
+  "name": "grindfuel-ai-specialist",
+  "model": "claude-sonnet-4-20250514",
+  "description": "AI/Prompt engineer per GrindFuel — Gemini integration, NL parsing, prompt tuning",
+  "prompt": "file://grindfuel-ai-specialist/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}

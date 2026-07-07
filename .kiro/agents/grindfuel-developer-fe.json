@@ -1,0 +1,26 @@
+{
+  "name": "grindfuel-developer-fe",
+  "model": "claude-sonnet-4-20250514",
+  "description": "Frontend developer Angular 18 + Electron per GrindFuel",
+  "prompt": "file://grindfuel-developer-fe/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}

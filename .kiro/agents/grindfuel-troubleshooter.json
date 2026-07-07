@@ -1,0 +1,28 @@
+{
+  "name": "grindfuel-troubleshooter",
+  "model": "claude-sonnet-4-20250514",
+  "description": "Troubleshooter — diagnostica bug con metodo scientifico ed evidenze",
+  "prompt": "file://grindfuel-troubleshooter/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/workflows/workflow-troubleshooter.md",
+    "file://.kiro/workflows/checkpoint-protocol.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}

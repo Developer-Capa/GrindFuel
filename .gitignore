@@ -1,0 +1,46 @@
+# === Java / Maven ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+
+# === Node / Angular ===
+node_modules/
+dist/
+.angular/
+.cache/
+
+# === Electron ===
+release/
+out/
+
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Environment / Secrets ===
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# === Docker ===
+docker-compose.override.yml
+
+# === Test ===
+coverage/
+test-results/
+playwright-report/
+
+# === Misc ===
+*.log
+*.tmp

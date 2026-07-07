@@ -1,0 +1,26 @@
+{
+  "name": "grindfuel-developer-be",
+  "model": "claude-sonnet-4-20250514",
+  "description": "Backend developer Java 21 + Spring Boot 3 per GrindFuel",
+  "prompt": "file://grindfuel-developer-be/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}

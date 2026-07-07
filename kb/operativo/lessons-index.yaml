@@ -1,0 +1,5 @@
+# Lessons Learned Index — GrindFuel
+# Formato: array YAML, ogni entry è un pattern riusabile.
+# Aggiornato automaticamente dal comando `lessons-learned`.
+
+lessons: []

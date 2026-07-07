@@ -1,0 +1,26 @@
+{
+  "name": "grindfuel-architect",
+  "model": "claude-sonnet-4-20250514",
+  "description": "Architetto software per GrindFuel — decisioni, ADR, API contract",
+  "prompt": "file://grindfuel-architect/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}

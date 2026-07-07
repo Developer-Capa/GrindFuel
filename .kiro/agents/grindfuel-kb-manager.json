@@ -1,0 +1,27 @@
+{
+  "name": "grindfuel-kb-manager",
+  "model": "claude-sonnet-4-20250514",
+  "description": "KB Manager — gestisce la Knowledge Base, estrae knowledge, mantiene INDEX.md",
+  "prompt": "file://grindfuel-kb-manager/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/workflows/workflow-kb-init.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}
