@@ -10,6 +10,7 @@ import dev.capa.grindfuel.core.enums.FoodSource;
 import dev.capa.grindfuel.core.enums.MealType;
 import dev.capa.grindfuel.persistence.repository.FoodRepository;
 import dev.capa.grindfuel.persistence.repository.MealLogRepository;
+import dev.capa.grindfuel.persistence.repository.PantryItemRepository;
 import dev.capa.grindfuel.persistence.repository.UserProfileRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,6 +37,8 @@ class MealServiceTest {
     private FoodRepository foodRepository;
     @Mock
     private UserProfileRepository profileRepository;
+    @Mock
+    private PantryItemRepository pantryRepository;
 
     private MealService mealService;
 
@@ -44,7 +47,7 @@ class MealServiceTest {
 
     @BeforeEach
     void setUp() {
-        mealService = new MealService(mealLogRepository, foodRepository, profileRepository);
+        mealService = new MealService(mealLogRepository, foodRepository, profileRepository, pantryRepository);
     }
 
     @Test

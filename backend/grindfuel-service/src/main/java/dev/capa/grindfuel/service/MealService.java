@@ -5,11 +5,15 @@ import dev.capa.grindfuel.core.dto.MacroBudgetDto;
 import dev.capa.grindfuel.core.dto.MealLogDto;
 import dev.capa.grindfuel.core.entity.Food;
 import dev.capa.grindfuel.core.entity.MealLog;
+import dev.capa.grindfuel.core.entity.PantryItem;
 import dev.capa.grindfuel.core.entity.UserProfile;
 import dev.capa.grindfuel.core.enums.MealType;
 import dev.capa.grindfuel.persistence.repository.FoodRepository;
 import dev.capa.grindfuel.persistence.repository.MealLogRepository;
+import dev.capa.grindfuel.persistence.repository.PantryItemRepository;
 import dev.capa.grindfuel.persistence.repository.UserProfileRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,15 +26,19 @@ import java.util.UUID;
 @Service
 public class MealService {
 
+    private static final Logger log = LoggerFactory.getLogger(MealService.class);
+
     private final MealLogRepository mealLogRepository;
     private final FoodRepository foodRepository;
     private final UserProfileRepository profileRepository;
+    private final PantryItemRepository pantryRepository;
 
     public MealService(MealLogRepository mealLogRepository, FoodRepository foodRepository,
-                       UserProfileRepository profileRepository) {
+                       UserProfileRepository profileRepository, PantryItemRepository pantryRepository) {
         this.mealLogRepository = mealLogRepository;
         this.foodRepository = foodRepository;
         this.profileRepository = profileRepository;
+        this.pantryRepository = pantryRepository;
     }
 
     @Transactional(readOnly = true)
@@ -62,6 +70,7 @@ public class MealService {
         );
 
         mealLogRepository.save(meal);
+        scalePantry(userId, food.getId(), grams);
         return toDto(meal);
     }
 
@@ -109,5 +118,27 @@ public class MealService {
                 m.getKcal(), m.getProteinG(), m.getCarbsG(), m.getFatG(),
                 m.getRawInput(), m.isAiParsed()
         );
+    }
+
+    private void scalePantry(UUID userId, UUID foodId, BigDecimal gramsUsed) {
+        pantryRepository.findByUserIdAndFoodId(userId, foodId).ifPresent(item -> {
+            if (item.isInfinite()) {
+                return; // Non scalare alimenti infiniti
+            }
+            if (item.getPackageWeightG() != null && item.getQuantity() != null) {
+                BigDecimal packagesUsed = gramsUsed.divide(item.getPackageWeightG(), 4, RoundingMode.HALF_UP);
+                BigDecimal newQuantity = item.getQuantity().subtract(packagesUsed);
+                if (newQuantity.compareTo(BigDecimal.ZERO) <= 0) {
+                    pantryRepository.delete(item);
+                    log.info("Pantry item removed (depleted): foodId={}", foodId);
+                } else {
+                    item.setQuantity(newQuantity);
+                    pantryRepository.save(item);
+                    if (item.getLowThreshold() != null && newQuantity.compareTo(item.getLowThreshold()) < 0) {
+                        log.info("Pantry item below threshold: foodId={}, qty={}", foodId, newQuantity);
+                    }
+                }
+            }
+        });
     }
 }
