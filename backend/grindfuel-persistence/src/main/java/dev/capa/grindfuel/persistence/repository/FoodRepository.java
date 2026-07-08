@@ -17,6 +17,10 @@ public interface FoodRepository extends JpaRepository<Food, UUID> {
     @Query("SELECT f FROM Food f WHERE LOWER(f.name) LIKE LOWER(CONCAT('%', :query, '%'))")
     Page<Food> searchByName(@Param("query") String query, Pageable pageable);
 
+    @Query("SELECT f FROM Food f WHERE LOWER(f.name) LIKE LOWER(CONCAT('%', :query, '%')) " +
+           "AND (f.source <> dev.capa.grindfuel.core.enums.FoodSource.USER OR f.createdBy = :userId)")
+    Page<Food> searchByNameForUser(@Param("query") String query, @Param("userId") UUID userId, Pageable pageable);
+
     Optional<Food> findByBarcode(String barcode);
 
     Optional<Food> findByExternalIdAndSource(String externalId, dev.capa.grindfuel.core.enums.FoodSource source);
