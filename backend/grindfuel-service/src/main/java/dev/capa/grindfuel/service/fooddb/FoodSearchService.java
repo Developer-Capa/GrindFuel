@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class FoodSearchService {
@@ -36,10 +37,23 @@ public class FoodSearchService {
      */
     @Transactional
     public List<FoodDto> search(String query) {
+        return search(query, null);
+    }
+
+    /**
+     * Waterfall search with user context: local DB (user-scoped) → Open Food Facts → USDA
+     */
+    @Transactional
+    public List<FoodDto> search(String query, UUID userId) {
         int maxResults = properties.search().maxResults();
 
-        // 1. Local DB search
-        List<Food> localResults = foodRepository.searchByName(query, PageRequest.of(0, maxResults)).getContent();
+        // 1. Local DB search (user-scoped: public foods + user's custom foods)
+        List<Food> localResults;
+        if (userId != null) {
+            localResults = foodRepository.searchByNameForUser(query, userId, PageRequest.of(0, maxResults)).getContent();
+        } else {
+            localResults = foodRepository.searchByName(query, PageRequest.of(0, maxResults)).getContent();
+        }
         if (!localResults.isEmpty()) {
             log.debug("Found {} results in local DB for '{}'", localResults.size(), query);
             return localResults.stream().map(this::toDto).toList();

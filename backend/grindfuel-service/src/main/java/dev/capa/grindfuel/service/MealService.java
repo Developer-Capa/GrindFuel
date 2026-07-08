@@ -75,6 +75,33 @@ public class MealService {
     }
 
     @Transactional
+    public MealLogDto updateMeal(UUID userId, UUID mealId, dev.capa.grindfuel.core.dto.UpdateMealRequest request) {
+        MealLog meal = mealLogRepository.findById(mealId)
+                .orElseThrow(() -> new IllegalArgumentException("Meal not found: " + mealId));
+        if (!meal.getUserId().equals(userId)) {
+            throw new SecurityException("Access denied");
+        }
+
+        Food food = foodRepository.findById(request.foodId())
+                .orElseThrow(() -> new IllegalArgumentException("Food not found: " + request.foodId()));
+
+        BigDecimal grams = request.grams();
+        BigDecimal factor = grams.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP);
+
+        meal.setFoodId(food.getId());
+        meal.setMealType(MealType.fromDbValue(request.mealType()));
+        meal.setGrams(grams);
+        meal.setKcal(food.getKcal100g().multiply(factor).setScale(1, RoundingMode.HALF_UP));
+        meal.setProteinG(food.getProtein100g().multiply(factor).setScale(1, RoundingMode.HALF_UP));
+        meal.setCarbsG(food.getCarbs100g().multiply(factor).setScale(1, RoundingMode.HALF_UP));
+        meal.setFatG(food.getFat100g().multiply(factor).setScale(1, RoundingMode.HALF_UP));
+
+        mealLogRepository.save(meal);
+        log.info("Meal updated: id={}, foodId={}, grams={}", mealId, food.getId(), grams);
+        return toDto(meal);
+    }
+
+    @Transactional
     public void deleteMeal(UUID userId, UUID mealId) {
         MealLog meal = mealLogRepository.findById(mealId)
                 .orElseThrow(() -> new IllegalArgumentException("Meal not found: " + mealId));
@@ -110,11 +137,12 @@ public class MealService {
     }
 
     private MealLogDto toDto(MealLog m) {
-        String foodName = foodRepository.findById(m.getFoodId())
-                .map(Food::getName).orElse("Unknown");
+        Food food = foodRepository.findById(m.getFoodId()).orElse(null);
+        String foodName = food != null ? food.getName() : "Unknown";
+        String foodSource = food != null ? food.getSource().toDbValue() : "unknown";
         return new MealLogDto(
                 m.getId(), m.getDate(), m.getMealType().toDbValue(),
-                m.getFoodId(), foodName, m.getGrams(),
+                m.getFoodId(), foodName, foodSource, m.getGrams(),
                 m.getKcal(), m.getProteinG(), m.getCarbsG(), m.getFatG(),
                 m.getRawInput(), m.isAiParsed()
         );

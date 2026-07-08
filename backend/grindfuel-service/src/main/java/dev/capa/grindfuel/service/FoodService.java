@@ -51,6 +51,33 @@ public class FoodService {
         return toDto(food);
     }
 
+    @Transactional
+    public FoodDto updateFood(UUID userId, UUID foodId, CreateFoodRequest request) {
+        Food food = foodRepository.findById(foodId)
+                .orElseThrow(() -> new IllegalArgumentException("Food not found: " + foodId));
+        if (food.getSource() != FoodSource.USER || !userId.equals(food.getCreatedBy())) {
+            throw new SecurityException("Can only edit your own custom foods");
+        }
+        food.setName(request.name());
+        food.setKcal100g(request.kcal100g());
+        food.setProtein100g(request.protein100g());
+        food.setCarbs100g(request.carbs100g());
+        food.setFat100g(request.fat100g());
+        food.setFiber100g(request.fiber100g());
+        foodRepository.save(food);
+        return toDto(food);
+    }
+
+    @Transactional
+    public void deleteFood(UUID userId, UUID foodId) {
+        Food food = foodRepository.findById(foodId)
+                .orElseThrow(() -> new IllegalArgumentException("Food not found: " + foodId));
+        if (food.getSource() != FoodSource.USER || !userId.equals(food.getCreatedBy())) {
+            throw new SecurityException("Can only delete your own custom foods");
+        }
+        foodRepository.delete(food);
+    }
+
     private FoodDto toDto(Food f) {
         return new FoodDto(
                 f.getId(), f.getName(), f.getBarcode(),
