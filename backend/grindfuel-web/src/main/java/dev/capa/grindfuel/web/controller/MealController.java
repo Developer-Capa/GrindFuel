@@ -3,6 +3,7 @@ package dev.capa.grindfuel.web.controller;
 import dev.capa.grindfuel.core.dto.CreateMealRequest;
 import dev.capa.grindfuel.core.dto.MacroBudgetDto;
 import dev.capa.grindfuel.core.dto.MealLogDto;
+import dev.capa.grindfuel.core.dto.UpdateMealRequest;
 import dev.capa.grindfuel.service.MealService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -43,6 +44,14 @@ public class MealController {
         UUID userId = (UUID) authentication.getPrincipal();
         mealService.deleteMeal(userId, id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<MealLogDto> updateMeal(Authentication authentication,
+                                                  @PathVariable UUID id,
+                                                  @Valid @RequestBody UpdateMealRequest request) {
+        UUID userId = (UUID) authentication.getPrincipal();
+        return ResponseEntity.ok(mealService.updateMeal(userId, id, request));
     }
 
     @GetMapping("/budget")

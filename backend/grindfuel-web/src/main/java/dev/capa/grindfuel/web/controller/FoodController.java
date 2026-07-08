@@ -26,8 +26,9 @@ public class FoodController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<FoodDto>> searchFoods(@RequestParam String q) {
-        return ResponseEntity.ok(foodSearchService.search(q));
+    public ResponseEntity<List<FoodDto>> searchFoods(Authentication authentication, @RequestParam String q) {
+        UUID userId = (UUID) authentication.getPrincipal();
+        return ResponseEntity.ok(foodSearchService.search(q, userId));
     }
 
     @GetMapping("/barcode/{ean}")
@@ -47,5 +48,20 @@ public class FoodController {
                                               @Valid @RequestBody CreateFoodRequest request) {
         UUID userId = (UUID) authentication.getPrincipal();
         return ResponseEntity.status(HttpStatus.CREATED).body(foodService.createFood(userId, request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<FoodDto> updateFood(Authentication authentication,
+                                              @PathVariable UUID id,
+                                              @Valid @RequestBody CreateFoodRequest request) {
+        UUID userId = (UUID) authentication.getPrincipal();
+        return ResponseEntity.ok(foodService.updateFood(userId, id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteFood(Authentication authentication, @PathVariable UUID id) {
+        UUID userId = (UUID) authentication.getPrincipal();
+        foodService.deleteFood(userId, id);
+        return ResponseEntity.noContent().build();
     }
 }

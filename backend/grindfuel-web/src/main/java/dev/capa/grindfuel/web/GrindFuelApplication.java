@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication(scanBasePackages = "dev.capa.grindfuel")
-@EntityScan(basePackages = "dev.capa.grindfuel.core.entity")
+@EntityScan(basePackages = {"dev.capa.grindfuel.core.entity", "dev.capa.grindfuel.core.converter"})
 @EnableJpaRepositories(basePackages = "dev.capa.grindfuel.persistence.repository")
 public class GrindFuelApplication {
 
