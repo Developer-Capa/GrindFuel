@@ -1,9 +1,13 @@
 package dev.capa.grindfuel.core.entity;
 
+import dev.capa.grindfuel.core.converter.ActivityLevelConverter;
+import dev.capa.grindfuel.core.converter.GoalConverter;
+import dev.capa.grindfuel.core.converter.SexConverter;
 import dev.capa.grindfuel.core.enums.ActivityLevel;
 import dev.capa.grindfuel.core.enums.Goal;
 import dev.capa.grindfuel.core.enums.Sex;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -30,11 +34,14 @@ public class UserProfile {
     @Column(name = "weight_kg")
     private BigDecimal weightKg;
 
+    @Convert(converter = SexConverter.class)
     private Sex sex;
 
+    @Convert(converter = ActivityLevelConverter.class)
     @Column(name = "activity_level")
     private ActivityLevel activityLevel;
 
+    @Convert(converter = GoalConverter.class)
     private Goal goal;
 
     @Column(name = "target_kcal")

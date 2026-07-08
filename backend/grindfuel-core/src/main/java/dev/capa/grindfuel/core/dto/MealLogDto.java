@@ -10,6 +10,7 @@ public record MealLogDto(
         String mealType,
         UUID foodId,
         String foodName,
+        String foodSource,
         BigDecimal grams,
         BigDecimal kcal,
         BigDecimal proteinG,

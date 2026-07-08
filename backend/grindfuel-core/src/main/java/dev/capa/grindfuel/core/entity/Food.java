@@ -1,7 +1,9 @@
 package dev.capa.grindfuel.core.entity;
 
+import dev.capa.grindfuel.core.converter.FoodSourceConverter;
 import dev.capa.grindfuel.core.enums.FoodSource;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -37,6 +39,7 @@ public class Food {
     @Column(name = "fiber_100g")
     private BigDecimal fiber100g;
 
+    @Convert(converter = FoodSourceConverter.class)
     @Column(nullable = false)
     private FoodSource source;
 

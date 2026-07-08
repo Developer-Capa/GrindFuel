@@ -1,7 +1,9 @@
 package dev.capa.grindfuel.core.entity;
 
+import dev.capa.grindfuel.core.converter.PreferenceCategoryConverter;
 import dev.capa.grindfuel.core.enums.PreferenceCategory;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -22,6 +24,7 @@ public class UserPreference {
     @Column(name = "preference_text", nullable = false)
     private String preferenceText;
 
+    @Convert(converter = PreferenceCategoryConverter.class)
     @Column(nullable = false)
     private PreferenceCategory category;
 

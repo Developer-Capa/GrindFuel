@@ -1,7 +1,9 @@
 package dev.capa.grindfuel.core.entity;
 
+import dev.capa.grindfuel.core.converter.MealTypeConverter;
 import dev.capa.grindfuel.core.enums.MealType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -24,6 +26,7 @@ public class MealLog {
     @Column(nullable = false)
     private LocalDate date;
 
+    @Convert(converter = MealTypeConverter.class)
     @Column(name = "meal_type", nullable = false)
     private MealType mealType;
 
@@ -100,6 +103,10 @@ public class MealLog {
 
     public UUID getFoodId() {
         return foodId;
+    }
+
+    public void setFoodId(UUID foodId) {
+        this.foodId = foodId;
     }
 
     public BigDecimal getGrams() {
