@@ -37,5 +37,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/stats/stats.component').then(m => m.StatsComponent),
     canActivate: [authGuard]
   },
+  {
+    path: 'food-database',
+    loadComponent: () => import('./features/food-database/food-database.component').then(m => m.FoodDatabaseComponent),
+    canActivate: [authGuard]
+  },
   { path: '**', redirectTo: 'dashboard' }
 ];

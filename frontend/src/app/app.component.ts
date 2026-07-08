@@ -54,6 +54,10 @@ import { AuthService } from './core/services/auth.service';
             <mat-icon matListItemIcon>bar_chart</mat-icon>
             <span>Statistiche</span>
           </a>
+          <a mat-list-item routerLink="/food-database" routerLinkActive="active">
+            <mat-icon matListItemIcon>inventory_2</mat-icon>
+            <span>Database Cibi</span>
+          </a>
         </mat-nav-list>
       </mat-sidenav>
 
@@ -68,7 +72,7 @@ import { AuthService } from './core/services/auth.service';
     .spacer { flex: 1; }
     .sidenav-container { margin-top: 64px; min-height: calc(100vh - 64px); }
     .sidenav { width: 220px; }
-    .content { padding: 24px; overflow-y: auto; max-width: 900px; }
+    .content { padding: 24px; overflow-y: auto; }
     .active { background: rgba(0,0,0,0.04); }
   `]
 })
