@@ -25,7 +25,9 @@ import { ApiService } from '../../core/services/api.service';
     </mat-card>
   `,
   styles: [`
-    mat-card { margin-bottom: 16px; max-width: 800px; }
+    :host { display: block; }
+    h2 { color: var(--gf-text-primary); font-weight: 700; }
+    mat-card { margin-bottom: 16px; max-width: 800px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); border-radius: var(--gf-radius-sm); }
   `]
 })
 export class StatsComponent implements OnInit {

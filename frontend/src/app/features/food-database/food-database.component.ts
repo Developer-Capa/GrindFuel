@@ -184,26 +184,27 @@ interface FoodItem {
   `,
   styles: [`
     :host { display: block; width: 100%; }
+    h2 { color: var(--gf-text-primary); font-weight: 700; }
     .controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
     .search-field { flex: 1; min-width: 250px; }
 
-    .create-card { margin-bottom: 16px; background: #fff3e0; }
-    .create-card h4 { margin-bottom: 12px; }
-    .create-card h4 small { font-weight: 400; color: #888; }
+    .create-card { margin-bottom: 16px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); border-radius: var(--gf-radius-sm); }
+    .create-card h4 { margin-bottom: 12px; color: var(--gf-text-primary); }
+    .create-card h4 small { font-weight: 400; color: var(--gf-text-muted); }
     .create-form { display: flex; flex-wrap: wrap; gap: 12px; }
     .field { flex: 1; min-width: 100px; }
     .name-field { min-width: 200px; flex: 2; }
     .form-actions { margin-top: 12px; display: flex; gap: 8px; }
 
     .table-container { overflow-x: auto; }
-    .food-table { width: 100%; border-collapse: collapse; font-size: 0.9em; border: 1px solid #e0e0e0; }
+    .food-table { width: 100%; border-collapse: collapse; font-size: 0.9em; border: 1px solid var(--gf-border); }
     .food-table th {
-      background: #f5f5f5; padding: 10px 12px; text-align: left;
-      font-weight: 600; font-size: 0.85em; color: #555; border-bottom: 2px solid #e0e0e0;
+      background: var(--gf-bg-surface); padding: 10px 12px; text-align: left;
+      font-weight: 600; font-size: 0.85em; color: var(--gf-text-secondary); border-bottom: 2px solid var(--gf-border);
     }
-    .food-table td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
-    .food-table tr:hover { background: #fafafa; }
-    .food-table tr.editing { background: #e3f2fd; }
+    .food-table td { padding: 8px 12px; border-bottom: 1px solid var(--gf-border-light); vertical-align: middle; color: var(--gf-text-primary); }
+    .food-table tr:hover { background: var(--gf-bg-surface-hover); }
+    .food-table tr.editing { background: var(--gf-accent-glow); }
 
     .col-source { width: 40px; text-align: center; }
     .col-name { min-width: 200px; }
@@ -214,14 +215,15 @@ interface FoodItem {
     .badge-db { font-size: 1em; }
 
     .inline-input {
-      border: 1px solid #1976d2; border-radius: 3px; padding: 4px 8px;
-      font-size: 0.9em; outline: none; background: #fff; width: 100%;
+      border: 1px solid var(--gf-accent); border-radius: 4px; padding: 4px 8px;
+      font-size: 0.9em; outline: none; background: var(--gf-bg-surface); color: var(--gf-text-primary); width: 100%;
     }
+    .inline-input:focus { box-shadow: 0 0 0 2px var(--gf-accent-glow); }
     .num-input { width: 70px; text-align: right; }
     .action-btns { display: flex; gap: 0; }
 
-    .empty { color: #999; font-style: italic; margin-top: 24px; text-align: center; }
-    .pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+    .empty { color: var(--gf-text-muted); font-style: italic; margin-top: 24px; text-align: center; }
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; color: var(--gf-text-secondary); }
   `]
 })
 export class FoodDatabaseComponent implements OnInit {

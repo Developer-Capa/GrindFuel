@@ -83,16 +83,20 @@ import { ApiService } from '../../core/services/api.service';
     <p *ngIf="pantryItems.length === 0 && !showAddForm">Dispensa vuota. Clicca + per aggiungere alimenti!</p>
   `,
   styles: [`
-    .pantry-item { margin-bottom: 12px; }
-    .add-card { margin-bottom: 24px; }
+    :host { display: block; }
+    h2 { color: var(--gf-text-primary); font-weight: 700; }
+    .pantry-item { margin-bottom: 12px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); border-radius: var(--gf-radius-sm); }
+    .add-card { margin-bottom: 24px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); border-radius: var(--gf-radius-sm); }
     .full-width { width: 100%; }
-    .search-results { max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 12px; }
+    .search-results { max-height: 200px; overflow-y: auto; border: 1px solid var(--gf-border); border-radius: var(--gf-radius-xs); margin-bottom: 12px; }
     .clickable { cursor: pointer; }
-    .clickable:hover { background: #f5f5f5; }
-    .selected-food { margin-top: 12px; padding: 12px; background: #e8f5e9; border-radius: 8px; }
+    .clickable:hover { background: var(--gf-bg-surface-hover); }
+    .selected-food { margin-top: 12px; padding: 12px; background: var(--gf-accent-glow); border: 1px solid var(--gf-accent); border-radius: var(--gf-radius-xs); }
+    .selected-food p { color: var(--gf-text-primary); }
     .form-row { display: flex; gap: 12px; margin-top: 8px; }
     .actions { margin-top: 12px; display: flex; gap: 12px; }
     .fab { position: fixed; bottom: 24px; right: 24px; }
+    p { color: var(--gf-text-muted); }
   `]
 })
 export class PantryComponent implements OnInit {

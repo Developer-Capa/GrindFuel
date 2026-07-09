@@ -45,7 +45,9 @@ import { ApiService } from '../../core/services/api.service';
     </mat-chip-set>
   `,
   styles: [`
-    .add-card { margin-bottom: 16px; }
+    :host { display: block; }
+    h2 { color: var(--gf-text-primary); font-weight: 700; }
+    .add-card { margin-bottom: 16px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); border-radius: var(--gf-radius-sm); }
     .add-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .flex-grow { flex: 1; min-width: 250px; }
     .chip-list { margin-top: 16px; }

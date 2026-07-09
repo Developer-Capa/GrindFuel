@@ -90,7 +90,9 @@ import { ApiService } from '../../core/services/api.service';
     </mat-card>
   `,
   styles: [`
-    .profile-card { max-width: 700px; }
+    :host { display: block; }
+    h2 { color: var(--gf-text-primary); font-weight: 700; }
+    .profile-card { max-width: 700px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); border-radius: var(--gf-radius-sm); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   `]
 })

@@ -24,9 +24,14 @@ import { GoogleAuthService } from '../../core/services/google-auth.service';
   styles: [`
     .login-container {
       display: flex; justify-content: center; align-items: center;
-      height: calc(100vh - 128px);
+      height: 100vh; background: var(--gf-bg-primary);
     }
-    .login-card { max-width: 400px; width: 100%; padding: 24px; }
+    .login-card {
+      max-width: 400px; width: 100%; padding: 32px;
+      background: var(--gf-bg-surface); border: 1px solid var(--gf-border);
+      border-radius: var(--gf-radius);
+    }
+    .login-card p { color: var(--gf-text-secondary); }
     .google-btn { margin-top: 24px; display: flex; justify-content: center; }
   `]
 })
