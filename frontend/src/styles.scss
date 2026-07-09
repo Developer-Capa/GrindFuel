@@ -1,19 +1,18 @@
 @use '@angular/material' as mat;
 @use '@angular/cdk' as cdk;
 
-// CDK overlay (fix dropdown positioning)
 @include cdk.overlay();
 
-// Tema GrindFuel
+// === GrindFuel Dark Theme ===
 $grindfuel-theme: mat.define-theme((
   color: (
-    theme-type: light,
+    theme-type: dark,
     primary: mat.$green-palette,
     tertiary: mat.$orange-palette,
   ),
   typography: (
-    brand-family: 'Roboto, sans-serif',
-    plain-family: 'Roboto, sans-serif',
+    brand-family: 'Inter, sans-serif',
+    plain-family: 'Inter, sans-serif',
   ),
   density: (
     scale: 0,
@@ -24,19 +23,133 @@ html {
   @include mat.all-component-themes($grindfuel-theme);
 }
 
-// Google Fonts
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
+// === Fonts ===
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
-// Reset base
+// === CSS Variables — GrindFuel Design Tokens ===
+:root {
+  // Backgrounds
+  --gf-bg-primary: #0A0A0A;
+  --gf-bg-secondary: #121212;
+  --gf-bg-surface: #1E1E1E;
+  --gf-bg-surface-hover: #2A2A2A;
+
+  // Borders
+  --gf-border: #333333;
+  --gf-border-light: #2A2A2A;
+
+  // Text
+  --gf-text-primary: #FFFFFF;
+  --gf-text-secondary: #A0A0A0;
+  --gf-text-muted: #666666;
+
+  // Accent — AI Emerald Green
+  --gf-accent: #10B981;
+  --gf-accent-hover: #059669;
+  --gf-accent-glow: rgba(16, 185, 129, 0.15);
+  --gf-accent-glow-strong: rgba(16, 185, 129, 0.3);
+
+  // Macro Colors
+  --gf-protein: #F87171;
+  --gf-carbs: #FBBF24;
+  --gf-fat: #60A5FA;
+
+  // Misc
+  --gf-radius: 16px;
+  --gf-radius-sm: 12px;
+  --gf-radius-xs: 8px;
+  --gf-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --gf-transition: all 0.2s ease;
+
+  // Sidebar
+  --gf-sidebar-width: 200px;
+}
+
+// === Global Reset ===
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html, body {
   height: 100%;
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  background-color: #fafafa;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--gf-bg-primary);
+  color: var(--gf-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-// Utility
-.full-width {
+// === Scrollbar Custom ===
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gf-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gf-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+// === Utility Classes ===
+.gf-card {
+  background: var(--gf-bg-surface);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  padding: 24px;
+  transition: var(--gf-transition);
+
+  &:hover {
+    border-color: var(--gf-border-light);
+  }
+}
+
+.gf-card--accent {
+  background: var(--gf-accent-glow);
+  border-color: var(--gf-accent);
+}
+
+.gf-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-value {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gf-text-primary);
+}
+
+.gf-value--sm {
+  font-size: 32px;
+}
+
+.gf-btn-accent {
+  background: var(--gf-accent);
+  color: #000;
+  border: none;
+  border-radius: var(--gf-radius-sm);
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--gf-transition);
   width: 100%;
+
+  &:hover {
+    background: var(--gf-accent-hover);
+  }
 }

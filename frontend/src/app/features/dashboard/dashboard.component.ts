@@ -1,86 +1,112 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { ApiService } from '../../core/services/api.service';
-
-interface MacroBudget {
-  targetKcal: number;
-  targetProteinG: number;
-  targetCarbsG: number;
-  targetFatG: number;
-  consumedKcal: number;
-  consumedProteinG: number;
-  consumedCarbsG: number;
-  consumedFatG: number;
-  remainingKcal: number;
-  remainingProteinG: number;
-  remainingCarbsG: number;
-  remainingFatG: number;
-}
+import { RemainingKcalComponent } from './widgets/remaining-kcal/remaining-kcal.component';
+import { MacrosOverviewComponent } from './widgets/macros-overview/macros-overview.component';
+import { HydrationTrackerComponent } from './widgets/hydration-tracker/hydration-tracker.component';
+import { WeightChartComponent } from './widgets/weight-chart/weight-chart.component';
+import { AiSuggestionComponent } from './widgets/ai-suggestion/ai-suggestion.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatProgressBarModule],
+  imports: [
+    CommonModule,
+    RemainingKcalComponent,
+    MacrosOverviewComponent,
+    HydrationTrackerComponent,
+    WeightChartComponent,
+    AiSuggestionComponent,
+  ],
   template: `
-    <h2>Dashboard</h2>
+    <!-- Header -->
+    <header class="dashboard-header">
+      <span class="dashboard-header__date">{{ today | uppercase }}</span>
+      <h1 class="dashboard-header__greeting">Buon allenamento, atleta.</h1>
+    </header>
 
-    <div class="macro-grid" *ngIf="budget">
-      <mat-card>
-        <mat-card-header><mat-card-title>Calorie</mat-card-title></mat-card-header>
-        <mat-card-content>
-          <mat-progress-bar mode="determinate" [value]="getProgress(budget.consumedKcal, budget.targetKcal)"></mat-progress-bar>
-          <p>{{ budget.consumedKcal | number:'1.0-0' }} / {{ budget.targetKcal }} kcal</p>
-        </mat-card-content>
-      </mat-card>
+    <!-- Bento Grid -->
+    <div class="bento-grid">
+      <!-- Row 1 -->
+      <app-remaining-kcal class="bento-grid__item bento-grid__item--kcal"></app-remaining-kcal>
+      <app-macros-overview class="bento-grid__item bento-grid__item--macros"></app-macros-overview>
+      <app-hydration-tracker class="bento-grid__item bento-grid__item--hydration"></app-hydration-tracker>
 
-      <mat-card>
-        <mat-card-header><mat-card-title>Proteine</mat-card-title></mat-card-header>
-        <mat-card-content>
-          <mat-progress-bar mode="determinate" color="accent" [value]="getProgress(budget.consumedProteinG, budget.targetProteinG)"></mat-progress-bar>
-          <p>{{ budget.consumedProteinG | number:'1.0-0' }} / {{ budget.targetProteinG }}g</p>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card>
-        <mat-card-header><mat-card-title>Carboidrati</mat-card-title></mat-card-header>
-        <mat-card-content>
-          <mat-progress-bar mode="determinate" color="warn" [value]="getProgress(budget.consumedCarbsG, budget.targetCarbsG)"></mat-progress-bar>
-          <p>{{ budget.consumedCarbsG | number:'1.0-0' }} / {{ budget.targetCarbsG }}g</p>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card>
-        <mat-card-header><mat-card-title>Grassi</mat-card-title></mat-card-header>
-        <mat-card-content>
-          <mat-progress-bar mode="determinate" [value]="getProgress(budget.consumedFatG, budget.targetFatG)"></mat-progress-bar>
-          <p>{{ budget.consumedFatG | number:'1.0-0' }} / {{ budget.targetFatG }}g</p>
-        </mat-card-content>
-      </mat-card>
+      <!-- Row 2 -->
+      <app-weight-chart class="bento-grid__item bento-grid__item--weight"></app-weight-chart>
+      <app-ai-suggestion class="bento-grid__item bento-grid__item--ai"></app-ai-suggestion>
     </div>
   `,
   styles: [`
-    .macro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    mat-card { padding: 16px; }
-    mat-progress-bar { margin: 8px 0; }
+    .dashboard-header {
+      margin-bottom: 32px;
+
+      &__date {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        color: var(--gf-text-secondary);
+      }
+
+      &__greeting {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--gf-text-primary);
+        margin: 4px 0 0;
+      }
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+
+      &__item--kcal {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      &__item--macros {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      &__item--hydration {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      &__item--weight {
+        grid-column: 1 / 3;
+        grid-row: 2;
+      }
+
+      &__item--ai {
+        grid-column: 3;
+        grid-row: 2;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+
+        &__item--macros { grid-column: 1 / -1; }
+        &__item--weight { grid-column: 1 / -1; }
+        &__item--ai { grid-column: 1 / -1; }
+      }
+    }
   `]
 })
-export class DashboardComponent implements OnInit {
-  budget: MacroBudget | null = null;
+export class DashboardComponent {
+  today: string;
 
-  constructor(private api: ApiService) {}
-
-  ngOnInit(): void {
-    const today = new Date().toISOString().split('T')[0];
-    this.api.get<MacroBudget>('/api/meals/budget', { date: today }).subscribe({
-      next: b => this.budget = b,
-      error: () => this.budget = null
+  constructor() {
+    const now = new Date();
+    this.today = now.toLocaleDateString('it-IT', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
     });
-  }
-
-  getProgress(consumed: number, target: number): number {
-    if (!target || target === 0) return 0;
-    return Math.min(100, (consumed / target) * 100);
   }
 }
