@@ -1,0 +1,30 @@
+{
+  "name": "grindfuel-agent-creator",
+  "model": "claude-sonnet-4-20250514",
+  "description": "Agent Creator — progetta e crea agenti Kiro: JSON config, agent.md, workflow, comandi",
+  "prompt": "file://grindfuel-agent-creator/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/agents/**/*.json",
+    "file://.kiro/agents/**/agent.md",
+    "file://.kiro/workflows/**/*.md",
+    "file://.kiro/commands/**/*.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}

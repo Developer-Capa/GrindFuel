@@ -7,6 +7,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:log": "ng serve 2>&1 | tee ../logs/frontend/angular-dev.log",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

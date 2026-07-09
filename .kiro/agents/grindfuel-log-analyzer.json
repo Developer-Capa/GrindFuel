@@ -1,0 +1,28 @@
+{
+  "name": "grindfuel-log-analyzer",
+  "model": "claude-sonnet-4-20250514",
+  "description": "Log Analyzer — scansiona log, identifica errori, produce report diagnostici",
+  "prompt": "file://grindfuel-log-analyzer/agent.md",
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/workflows/workflow-log-analyzer.md",
+    "file://.kiro/workflows/checkpoint-protocol.md",
+    "file://.kiro/settings/.env"
+  ],
+  "includeMcpJson": true,
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "glob",
+    "grep"
+  ],
+  "hooks": {}
+}
